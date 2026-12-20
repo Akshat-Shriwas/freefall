@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The popover may use events and drag itself; the companion windows only listen.",
+  "windows": ["main", "overlay-*"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging"]
+}

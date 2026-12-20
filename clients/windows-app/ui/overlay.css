@@ -1,0 +1,10 @@
+/* The companion: transparent, never takes a click, excluded from capture. */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; pointer-events: none; }
+#buddy { position: fixed; left: 0; top: 0; width: 28px; height: 32px; transition: transform .55s cubic-bezier(.22, .9, .3, 1), opacity .25s; will-change: transform; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+#buddy.gone, #note.gone { opacity: 0; }
+#buddy svg { position: absolute; inset: 0; }
+.ring { position: absolute; left: -8px; top: -8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #F0774F; opacity: 0; }
+#buddy.land .ring { animation: ping .7s ease-out; }
+@keyframes ping { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(2.6); } }
+#note { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); max-width: min(560px, 80vw); padding: 9px 16px; border-radius: 20px; background: rgba(28,28,33,.92); color: #f3f1ef; border: 1px solid rgba(240,119,79,.6); font: 600 14px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .2s; box-shadow: 0 6px 24px rgba(0,0,0,.4), 0 0 0 calc(var(--lvl, 0) * 10px) rgba(240,119,79,.35); }
+@media (prefers-reduced-motion: reduce) { #buddy { transition: opacity .1s; } #buddy.land .ring { animation: none; } }

@@ -1,0 +1,13 @@
+[package]
+name = "freefall-app-logic"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+description = "Every decision of the Windows app that does not need Windows or a window: tested on any OS"
+
+[dependencies]
+freefall-client-core = { path = "../../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

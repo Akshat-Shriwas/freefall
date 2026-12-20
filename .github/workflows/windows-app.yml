@@ -1,0 +1,53 @@
+name: windows-app
+
+# Builds the Freefall desktop app installer on a Windows runner, installs it
+# there and checks it, and keeps the .exe as a build artifact. Nothing is signed
+# or published. Run it from the Actions tab (Run workflow), or push a tag
+# named app-v<version>.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["app-v*"]
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: "1.98.1"
+
+jobs:
+  installer:
+    name: installer
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Rust toolchain (pinned)
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Tauri CLI
+        shell: bash
+        run: cargo install tauri-cli --version "^2" --locked
+      - name: Build the installer
+        shell: pwsh
+        run: clients/windows-app/packaging/build-installer.ps1 -HostPython python
+      - name: Install, check and remove it
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem clients/windows-app/packaging/out -Filter "Freefall-*-x64-setup.exe")
+          if ($exe.Count -ne 1) { throw "expected one installer, found $($exe.Count)" }
+          clients/windows-app/packaging/check-installer.ps1 -Setup $exe[0].FullName
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: freefall-windows-installer
+          path: |
+            clients/windows-app/packaging/out/Freefall-*-x64-setup.exe
+            clients/windows-app/packaging/out/Freefall-*-x64-setup.exe.sha256
+          if-no-files-found: error

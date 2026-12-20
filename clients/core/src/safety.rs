@@ -132,6 +132,10 @@ pub enum ConfirmPolicy {
     #[default]
     Deny,
     Approve,
+    /// A client with UI: the request is not answered until the person
+    /// decides ([`crate::session::Client::answer_confirm`]). The brain denies
+    /// on its own when its countdown runs out, so silence never approves.
+    Ask,
 }
 
 /// May a command with `cmd_mode` run in a session in `session_mode`?

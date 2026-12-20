@@ -1,0 +1,42 @@
+[package]
+name = "freefall-app"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+description = "Freefall for Windows: tray, popover, on-screen companion and settings"
+
+[lib]
+name = "freefall_app_lib"
+crate-type = ["lib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+freefall-app-logic = { path = "../logic" }
+freefall-client-core = { path = "../../core" }
+freefall-windows = { path = "../../windows" }
+
+[target.'cfg(windows)'.dependencies]
+# The microphone through WASAPI, for hold-to-talk.
+cpal = "0.15"
+# The same version the client crate builds against, so it compiles once.
+windows = { version = "=0.62.2", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Credentials",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[[bin]]
+name = "freefall"
+path = "src/main.rs"

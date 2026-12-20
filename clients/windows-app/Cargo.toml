@@ -1,0 +1,14 @@
+# Freefall for Windows: the desktop app (tray, popover, overlay, settings).
+#
+# Its own workspace on purpose: the Tauri dependency tree is large and the
+# client workspace (../Cargo.toml) keeps a short, exactly pinned one. The app
+# reuses the client crates by path. Build with `--locked`.
+[workspace]
+resolver = "3"
+members = ["logic", "src-tauri"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

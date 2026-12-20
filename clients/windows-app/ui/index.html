@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="shell">
+  <header data-tauri-drag-region>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58A5C"/><stop offset="1" stop-color="#E4572E"/></linearGradient></defs><path fill="url(#g)" d="M16 2.5c6.4 5.2 10 10.4 10 15.6a10 10 0 0 1-20 0C6 12.900 9.600 7.700 16 2.500z"/><path fill="#fff" opacity=".35" d="M12.200 19.500a5 5 0 0 0 4.300 4.800c-3.300-.4-5.300-2.600-4.300-4.800z"/></svg>
+    <h1 data-tauri-drag-region>Freefall</h1>
+    <span id="status" class="status" role="status"><i></i><b>Waiting for you</b></span>
+    <button id="gear" class="icon" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z"/><path d="M19.400 13a7.600 7.600 0 0 0 0-2l2-1.500-2-3.400-2.300.9a7.500 7.500 0 0 0-1.700-1L15 3.500h-4l-.4 2.500a7.500 7.500 0 0 0-1.700 1l-2.300-.9-2 3.400 2 1.500a7.600 7.600 0 0 0 0 2l-2 1.500 2 3.400 2.300-.9c.5.400 1.100.7 1.700 1l.4 2.500h4l.4-2.500c.6-.3 1.200-.6 1.700-1l2.300.9 2-3.400z"/></svg>
+    </button>
+  </header>
+
+  <section id="view-main">
+    <div id="banners"></div>
+    <form id="ask" autocomplete="off">
+      <button id="mic" type="button" class="mic" aria-label="Talk to Freefall" title="Talk to Freefall">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+      </button>
+      <input id="task" type="text" maxlength="2000" placeholder="Ask Freefall to do something" aria-label="Task">
+    </form>
+    <p class="hint" id="hint"></p>
+    <div id="modes" class="seg" role="radiogroup" aria-label="Mode"></div>
+    <p id="mode-note" class="note"></p>
+    <label id="app-row" class="app-row" hidden>
+      <span>Work inside</span>
+      <input id="private-app" type="text" placeholder="notepad.exe" spellcheck="false">
+    </label>
+    <hr>
+    <div id="task-area"></div>
+  </section>
+
+  <section id="view-settings" hidden></section>
+  <section id="view-onboard" hidden></section>
+  <div id="sheet" hidden></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
